@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interact2Hack · Sistema de diseño</title>
+<style>
+:root {
+  color-scheme: dark;
+  --sistema: system-ui, "Segoe UI", sans-serif;
+  --fondo: #100C1C;
+  --superficie: #201832;
+  --tinta: #FFF9FF;
+  --secundario: #DDD2EC;
+  --borde: #9A8BAC;
+  --accion: #CDAAFF;
+  --lima: #B7F75A;
+  --exito: #99EFBA;
+  --error: #FFABB6;
+  --aviso: #FFDA91;
+  --e4: 4px;
+  --e8: 8px;
+  --e12: 12px;
+  --e16: 16px;
+  --e24: 24px;
+  --e32: 32px;
+  --r8: 8px;
+  --r16: 16px;
+  --toque: 44px;
+  --titulo: 800 32px/36px var(--sistema);
+  --subtitulo: 700 22px/28px var(--sistema);
+  --cuerpo: 400 16px/24px var(--sistema);
+  --etiqueta: 700 14px/20px var(--sistema);
+  --dato: 700 18px/24px var(--sistema);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: var(--cuerpo); }
+main, .portada { width: min(100% - 32px, 1120px); margin-inline: auto; }
+.portada { padding-block: 56px var(--e32); }
+h1, .titulo { font: var(--titulo); margin: var(--e8) 0; }
+h2 { font: var(--subtitulo); margin: 0 0 var(--e12); }
+h3 { font: var(--cuerpo); font-weight: 700; margin: 0 0 var(--e4); }
+p { margin: 0 0 var(--e8); }
+p:last-child { margin-bottom: 0; }
+.indice { display: flex; gap: var(--e8) var(--e16); flex-wrap: wrap; }
+a { color: var(--accion); }
+.indice a { display: inline-flex; align-items: center; }
+a, button { min-height: var(--toque); min-width: var(--toque); }
+:focus-visible { outline: 2px solid var(--accion); outline-offset: 3px; }
+section { padding-block: var(--e32); border-top: 1px solid var(--borde); }
+.grid { display: grid; gap: var(--e16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.tarjeta { min-width: 0; background: var(--superficie); border-radius: var(--r16); padding: var(--e12); margin: 0; }
+.secundario, figcaption { color: var(--secundario); }
+.dato { color: var(--lima); font: var(--dato); font-variant-numeric: tabular-nums; }
+.logo { display: block; width: 144px; height: auto; margin-block: var(--e8); }
+.mascota { text-align: center; padding: var(--e8); }
+.mascota img { height: auto; max-width: 100%; }
+.mascota-carga { display: block; width: 216px; max-width: 100%; height: auto; margin: 0 auto var(--e8); }
+.tabla { overflow-x: auto; margin-block: var(--e12); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--e8) var(--e12); text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.muestra { display: grid; gap: var(--e4); }
+.chip { height: 36px; border: 1px solid var(--borde); border-radius: var(--r8); }
+button, input { font: inherit; color: inherit; border-radius: var(--r8); }
+button { background: var(--accion); color: var(--fondo); border: 0; font: var(--etiqueta); padding: var(--e8) var(--e12); cursor: pointer; }
+button:active { background: var(--lima); }
+button:disabled { background: var(--superficie); color: var(--secundario); border: 1px solid var(--borde); cursor: default; }
+label { display: grid; gap: var(--e4); font: var(--etiqueta); }
+input { min-height: var(--toque); width: 100%; padding: var(--e8); background: var(--superficie); border: 1px solid var(--borde); }
+input[aria-invalid="true"] { border-color: var(--error); }
+.error { color: var(--error); }
+.aviso { color: var(--aviso); }
+.exito { color: var(--exito); }
+.pestanas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font: var(--etiqueta); text-align: center; }
+.pestanas span { display: grid; place-items: center; min-height: var(--toque); }
+.pestanas [aria-current] { color: var(--lima); border-bottom: 2px solid currentColor; }
+.telefono { width: min(100%, 340px); min-height: 530px; margin-inline: auto; border: 1px solid var(--borde); border-radius: var(--r16); display: flex; flex-direction: column; gap: var(--e12); padding: var(--e16); }
+.telefono .pestanas { margin-top: auto; }
+.inicio { justify-content: center; text-align: center; }
+.inicio .logo { margin-inline: auto; }
+figure img { width: 100%; height: 155px; object-fit: contain; background: var(--fondo); border-radius: var(--r8); }
+figcaption { margin-top: var(--e8); }
+</style>
+</head>
+<body>
+<header class="portada">
+  <img class="logo" src="marca/logo-i2h.png" alt="Interact2Hack">
+  <h1>Sistema de diseño de la app</h1>
+  <p class="secundario">Enérgica, orientadora y cercana · Avance 2</p>
+  <nav class="indice" aria-label="Índice"><a href="#marca">Marca</a>
+    <a href="#color">Color</a>
+    <a href="#tipo">Tipografía</a>
+    <a href="#espacio">Espacio y forma</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#pantallas">Pantallas</a>
+    <a href="#referencias">Referencias</a>
+    <a href="#voz">Voz</a></nav>
+</header>
+<main>
+<section id="marca">
+  <h2>Marca</h2>
+  <div class="grid">
+    <article class="tarjeta"><h3>Logo oficial</h3><img class="logo" src="marca/logo-i2h.png" alt="Interact2Hack"><p>PNG blanco sobre fondo o superficie sólidos. Ancho mínimo de 112 y protección e8. Conserva color, encuadre y proporción.</p></article>
+    <article class="tarjeta"><h3>Nooby</h3><div class="mascota"><img src="marca/nooby-pixel-celebracion.png" alt="Nooby celebrando con las patas levantadas" width="144"></div><p>Variante de celebración aprobada por el equipo para bienvenida y el estado vacío de Anuncios. Fondo oscuro sólido y protección e8. Ancho mínimo de 120 en bienvenida y 80 en Anuncios.</p></article>
+  </div>
+</section>
+<section id="color">
+  <h2>Color</h2>
+  <div class="grid">
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--fondo)"></span><strong>fondo</strong><code>#100C1C</code>Fondo general</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--superficie)"></span><strong>superficie</strong><code>#201832</code>Tarjetas y campos</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--tinta)"></span><strong>tinta</strong><code>#FFF9FF</code>Texto principal sobre fondo y superficie</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--secundario)"></span><strong>secundario</strong><code>#DDD2EC</code>Texto secundario sobre fondo y superficie</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--borde)"></span><strong>borde</strong><code>#9A8BAC</code>Contorno de controles sobre fondo y superficie</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--accion)"></span><strong>accion</strong><code>#CDAAFF</code>Acción primaria y foco</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--lima)"></span><strong>lima</strong><code>#B7F75A</code>Hora, etiqueta activa y acento</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--exito)"></span><strong>exito</strong><code>#99EFBA</code>Texto de confirmación sobre superficie</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--error)"></span><strong>error</strong><code>#FFABB6</code>Texto de error sobre superficie</div>
+    <div class="tarjeta muestra"><span aria-hidden="true" class="chip" style="background:var(--aviso)"></span><strong>aviso</strong><code>#FFDA91</code>Texto de aviso sobre superficie</div>
+  </div>
+  <h3>Contraste de texto</h3>
+  <div class="tabla" tabindex="0" role="region" aria-label="Texto, Fondo, Relación"><table><thead><tr><th scope="col">Texto</th><th scope="col">Fondo</th><th scope="col">Relación</th></tr></thead><tbody><tr><th scope="row">tinta</th><td>fondo</td><td>18,55:1</td></tr>
+<tr><th scope="row">tinta</th><td>superficie</td><td>16,35:1</td></tr>
+<tr><th scope="row">secundario</th><td>fondo</td><td>13,29:1</td></tr>
+<tr><th scope="row">secundario</th><td>superficie</td><td>11,71:1</td></tr>
+<tr><th scope="row">accion</th><td>fondo</td><td>9,89:1</td></tr>
+<tr><th scope="row">accion</th><td>superficie</td><td>8,71:1</td></tr>
+<tr><th scope="row">lima</th><td>fondo</td><td>15,09:1</td></tr>
+<tr><th scope="row">lima</th><td>superficie</td><td>13,30:1</td></tr>
+<tr><th scope="row">fondo</th><td>accion</td><td>9,89:1</td></tr>
+<tr><th scope="row">fondo</th><td>lima</td><td>15,09:1</td></tr>
+<tr><th scope="row">exito</th><td>superficie</td><td>12,45:1</td></tr>
+<tr><th scope="row">error</th><td>superficie</td><td>9,49:1</td></tr>
+<tr><th scope="row">aviso</th><td>superficie</td><td>12,67:1</td></tr></tbody></table></div>
+</section>
+<section id="tipo">
+  <h2>Tipografía</h2>
+  <p>system-ui, Segoe UI, sans-serif. Cifras tabulares en los datos.</p>
+  <div class="tabla" tabindex="0" role="region" aria-label="Token, Tamaño / interlínea / peso, Uso"><table><thead><tr><th scope="col">Token</th><th scope="col">Tamaño / interlínea / peso</th><th scope="col">Uso</th></tr></thead><tbody><tr><th scope="row">titulo</th><td>32 / 36 / 800</td><td><span style="font:var(--titulo)">Título principal</span></td></tr>
+<tr><th scope="row">subtitulo</th><td>22 / 28 / 700</td><td><span style="font:var(--subtitulo)">Encabezado</span></td></tr>
+<tr><th scope="row">cuerpo</th><td>16 / 24 / 400</td><td><span style="font:var(--cuerpo)">Lectura general</span></td></tr>
+<tr><th scope="row">etiqueta</th><td>14 / 20 / 700</td><td><span style="font:var(--etiqueta)">Navegación y estados</span></td></tr>
+<tr><th scope="row">dato</th><td>18 / 24 / 700</td><td><span style="font:var(--dato)">Hora y otros datos clave</span></td></tr></tbody></table></div>
+</section>
+<section id="espacio">
+  <h2>Espacio y forma</h2>
+  <div class="tabla" tabindex="0" role="region" aria-label="Token, Unidades, Uso"><table><thead><tr><th scope="col">Token</th><th scope="col">Unidades</th><th scope="col">Uso</th></tr></thead><tbody><tr><th scope="row">e4</th><td>4</td><td>Separación de datos cortos</td></tr>
+<tr><th scope="row">e8</th><td>8</td><td>Elementos relacionados</td></tr>
+<tr><th scope="row">e12</th><td>12</td><td>Contenido de tarjeta</td></tr>
+<tr><th scope="row">e16</th><td>16</td><td>Margen de pantalla</td></tr>
+<tr><th scope="row">e24</th><td>24</td><td>Separación de grupos</td></tr>
+<tr><th scope="row">e32</th><td>32</td><td>Separación de secciones</td></tr>
+<tr><th scope="row">r8</th><td>8</td><td>Campos y botones</td></tr>
+<tr><th scope="row">r16</th><td>16</td><td>Tarjetas</td></tr>
+<tr><th scope="row">toque</th><td>44</td><td>Alto y ancho mínimos de interacción</td></tr></tbody></table></div>
+</section>
+<section id="componentes">
+  <h2>Componentes</h2>
+  <div class="grid">
+    <article class="tarjeta"><h3>Botón</h3><p><button type="button">Reintentar</button></p><button type="button" disabled>Enviando…</button></article>
+    <article class="tarjeta"><h3>Campo de texto</h3><label for="correo">Correo<input id="correo" type="email" value="nombre@" aria-invalid="true" aria-describedby="correo-error"></label><p id="correo-error" class="error">Escribe un correo completo.</p></article>
+    <article class="tarjeta"><h3>Navegación principal</h3><nav class="pestanas" aria-label="Navegación de ejemplo"><span aria-current="page">Agenda</span><span>Retos</span><span>Mapa</span><span>Más</span></nav></article>
+    <article class="tarjeta"><h3>Tarjeta de actividad</h3><p class="dato">09:30</p><p>Bienvenida al hackatón<br>Auditorio</p></article>
+    <article class="tarjeta"><h3>Tarjeta de reto</h3><p>Retos de la edición</p><p>La organización presenta los detalles durante el evento.</p></article>
+    <article class="tarjeta"><h3>Tarjeta de anuncio</h3><p class="aviso"><strong>Importante</strong></p><p>La charla de apertura empieza en 10 minutos.</p></article>
+    <article class="tarjeta"><h3>Tarjeta de aliado</h3><p>Mentoría de diseño</p><p>Mesa de mentoría</p><button type="button">Ver ficha de mentoría</button></article>
+    <article class="tarjeta"><h3>Punto del mapa</h3><button type="button">1 · Auditorio</button></article>
+    <article class="tarjeta">
+      <h3>Carga</h3>
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="marca/nooby-cargando.gif">
+        <img class="mascota-carga" src="marca/nooby-cargando.png" alt="" width="216" height="158">
+      </picture>
+      <p role="status">Cargando agenda…</p>
+    </article>
+    <article class="tarjeta"><h3>Vacío</h3><p>Todavía no hay anuncios. Aquí verás los avisos del evento.</p></article>
+    <article class="tarjeta"><h3>Error</h3><p class="error">No pudimos cargar la agenda. Revisa tu conexión e inténtalo de nuevo.</p><button type="button">Reintentar</button></article>
+    <article class="tarjeta"><h3>Aviso y éxito</h3><p class="aviso">Sin conexión. Revisa tu conexión para actualizar la información.</p><p class="exito">Registro completado</p></article>
+  </div>
+  <div class="tabla" tabindex="0" role="region" aria-label="Componente, Props, Estados, Accesibilidad"><table><thead><tr><th scope="col">Componente</th><th scope="col">Props</th><th scope="col">Estados</th><th scope="col">Accesibilidad</th></tr></thead><tbody><tr><th scope="row">Bienvenida</th><td>logo, mascota, titulo</td><td>Arranque</td><td>Conserva la proporción del arte y anuncia el título una sola vez.</td></tr>
+<tr><th scope="row">Encabezado</th><td>titulo, descripcion, volver?</td><td>Normal</td><td>Usa un título de pantalla y da un nombre a Volver.</td></tr>
+<tr><th scope="row">Boton</th><td>etiqueta, accion, variante, estado</td><td>Normal, presionado, foco, cargando, deshabilitado</td><td>Anuncia carga y bloqueo. Mantiene visible la etiqueta.</td></tr>
+<tr><th scope="row">CampoTexto</th><td>etiqueta, valor, tipo, ayuda?, error?</td><td>Vacío, editado, foco, error, deshabilitado</td><td>Asocia etiqueta y error. Conserva el valor en los errores recuperables.</td></tr>
+<tr><th scope="row">Navegacion</th><td>destinos, activo</td><td>Activo, inactivo, foco</td><td>Cada destino tiene etiqueta. Anuncia el destino actual.</td></tr>
+<tr><th scope="row">TarjetaActividad</th><td>titulo, hora, lugar</td><td>Informativa</td><td>Lee título, hora y lugar. El nombre de sala coincide con el mapa.</td></tr>
+<tr><th scope="row">TarjetaReto</th><td>titulo, resumen</td><td>Informativa</td><td>Expone información general de la edición.</td></tr>
+<tr><th scope="row">TarjetaAnuncio</th><td>titulo, mensaje, importante</td><td>General, importante</td><td>Identifica un aviso importante con la palabra «Importante».</td></tr>
+<tr><th scope="row">TarjetaAliado</th><td>nombre, tipo, imagen?, ubicacion?, accion?</td><td>Auspiciante, mentor</td><td>La acción identifica la ficha. WhatsApp se ofrece solo con autorización.</td></tr>
+<tr><th scope="row">PuntoMapa</th><td>numero, lugar, accion</td><td>Normal, seleccionado, foco</td><td>Nombra número y lugar. La lista textual replica los puntos como propuesta.</td></tr>
+<tr><th scope="row">EstadoPantalla</th><td>tipo, titulo, detalle, accion?, mascota?</td><td>Carga, vacío, error, aviso, éxito</td><td>Anuncia cambios de estado y permite reintentar errores recuperables.</td></tr></tbody></table></div>
+</section>
+<section id="pantallas">
+  <h2>Pantallas de ejemplo</h2>
+  <p class="secundario">Maquetas de teléfono con contenido ilustrativo.</p>
+  <div class="grid">
+    <article class="telefono inicio" aria-label="Ejemplo de splash">
+      <img class="logo" src="marca/logo-i2h.png" alt="">
+      <div class="mascota"><img src="marca/nooby-pixel-celebracion.png" alt="Nooby celebrando" width="144"></div>
+      <h3 class="titulo">Interact2Hack</h3>
+    </article>
+    <article class="telefono" aria-label="Ejemplo de agenda">
+      <h3 class="titulo">Agenda</h3>
+      <article class="tarjeta"><h3>Bienvenida al hackatón</h3><p class="dato">09:30</p><p>Auditorio</p></article>
+      <article class="tarjeta"><h3>Presentación de los retos</h3><p class="dato">10:00</p><p>Auditorio</p></article>
+      <nav class="pestanas" aria-label="Navegación de ejemplo"><span aria-current="page">Agenda</span><span>Retos</span><span>Mapa</span><span>Más</span></nav>
+    </article>
+    <article class="telefono" aria-label="Ejemplo de anuncios">
+      <h3 class="titulo">Anuncios</h3>
+      <article class="tarjeta"><h3>Todavía no hay anuncios</h3><p>Aquí verás los avisos del evento.</p><div class="mascota"><img src="marca/nooby-pixel-celebracion.png" alt="" width="96"></div></article>
+      <nav class="pestanas" aria-label="Navegación de ejemplo"><span>Agenda</span><span>Retos</span><span>Mapa</span><span aria-current="page">Más</span></nav>
+    </article>
+  </div>
+</section>
+<section id="referencias">
+  <h2>Referencias</h2>
+  <div class="grid">
+    <figure class="tarjeta"><img src="referencias/evento.jpg" alt="Fotografía del evento"><figcaption><strong>Fotografía del evento</strong><br>Identificar espacios y actividades de un vistazo.</figcaption></figure>
+    <figure class="tarjeta"><img src="referencias/fases.jpg" alt="Línea de fases"><figcaption><strong>Línea de fases</strong><br>Dar prioridad visual a la hora en la agenda.</figcaption></figure>
+    <figure class="tarjeta"><img src="referencias/auspiciantes.jpg" alt="Muro de auspiciantes"><figcaption><strong>Muro de auspiciantes</strong><br>Ordenar marcas en fichas con espacio propio.</figcaption></figure>
+  </div>
+  <p class="secundario">Imágenes incluidas en el brand board Señal Neón facilitado con el encargo.</p>
+</section>
+<section id="voz">
+  <h2>Voz</h2>
+  <p>Habla de tú, usa frases breves y ofrece una acción cuando se pueda resolver el problema.</p>
+  <p><strong>Vacío.</strong> Todavía no hay anuncios. Aquí verás los avisos del evento.</p>
+  <p><strong>Error.</strong> No pudimos cargar la agenda. Revisa tu conexión e inténtalo de nuevo. Acción «Reintentar».</p>
+  <p class="secundario">Texto con contraste mínimo de 4,5:1, controles de 44 × 44 y estados acompañados por texto.</p>
+</section>
+</main>
+</body>
+</html>
