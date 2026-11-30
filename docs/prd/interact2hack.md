@@ -1,5 +1,7 @@
 # PRD de Interact2Hack
 
+Fuente de las decisiones D1–D18: [respuestas del cliente](../cliente/respuestas.md).
+
 ## 1. Resumen
 
 La app de Interact2Hack permite a cualquier persona interesada consultar información del hackatón. Las tres prioridades para la apertura son consultar la información general de los retos, revisar la agenda y ubicar los espacios del evento en el mapa (preguntas 1 y 2).
@@ -74,6 +76,10 @@ La prioridad de apertura de las demás funciones descritas queda en la sección 
 
 ## 7. Requisitos no funcionales
 
+- **Restricción del encargo.** La app se construirá con React Native, Expo y Firebase.
+- **Plataformas e idioma.** Pendientes de confirmar con la organización (sección 9).
+- **Accesibilidad.** La propuesta de diseño exige contraste de texto de 4,5:1, controles de al menos 44 unidades y estados expresados con texto. El flujo del mapa con lector de pantalla se validará con la organización (pregunta 17).
+
 - **Privacidad.** El correo se mantiene en el perfil privado del titular y queda oculto a los demás usuarios generales (pregunta 15).
 - **Conservación de datos.** La desactivación conserva el registro y sus datos para poder reactivar la misma cuenta (pregunta 14).
 - **Conectividad.** El funcionamiento sin conexión es deseable. Ninguna sección tiene ese requisito en la primera versión (pregunta 5).
@@ -91,7 +97,9 @@ La prioridad de apertura de las demás funciones descritas queda en la sección 
 
 ## 9. Supuestos y puntos abiertos
 
-- **Datos del evento.** Las respuestas no indican las fechas ni el nombre del campus. La organización entregará la agenda definitiva y los recursos gráficos. Ya se cuenta con un plano numerado de referencia (preguntas 8, 10 y 16).
+La organización valida acceso, responsables editoriales, fichas de jueces, cuenta, exportación, prioridades y metas. El equipo propone el tratamiento de Nooby y la interacción del mapa. La organización valida con el equipo el recorrido accesible.
+
+- **Datos del evento.** Confirmar con la organización las fechas, la duración, el nombre del campus, el número previsto de asistentes y la conectividad de la sede. La organización entregará la agenda definitiva y los recursos gráficos. Ya se cuenta con un plano numerado de referencia (preguntas 8, 10 y 16).
 - **Acceso.** Queda por definir el flujo de inicio de sesión y qué secciones se pueden consultar sin una cuenta (preguntas 1 y 7).
 - **Nooby.** El equipo debe elegir la presentación de apertura y concretar dónde aparecerá la mascota dentro de la app (preguntas 6 y 16).
 - **Mapa.** El equipo debe decidir qué muestra cada punto al tocarlo. Sigue pendiente definir cómo se usa el mapa con un lector de pantalla (preguntas 10 y 17).
@@ -100,5 +108,5 @@ La prioridad de apertura de las demás funciones descritas queda en la sección 
 - **Cuenta.** Queda pendiente definir qué campos del perfil podrá editar el usuario y cómo se inicia la desactivación (pregunta 14).
 - **Exportación a Excel.** Queda pendiente precisar si incluirá el correo y quién podrá acceder al archivo (pregunta 15).
 - **Prioridad de lanzamiento.** Queda por definir qué otras funciones deben estar listas al abrir el evento además de las tres priorizadas, incluida la exportación solicitada (preguntas 2 y 15).
-- **Otros requisitos no funcionales.** Queda por definir si habrá objetivos de rendimiento o disponibilidad.
+- **Plataformas, idioma y operación.** Confirmar con la organización los sistemas móviles admitidos, el idioma y si habrá objetivos de rendimiento o disponibilidad.
 - **Metas de éxito.** El cliente no fijó metas numéricas para las métricas (pregunta 18).
