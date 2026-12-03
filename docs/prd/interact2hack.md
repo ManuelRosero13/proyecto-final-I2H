@@ -25,9 +25,9 @@ Interact2Hack es un hackatón que se realiza en un campus. Su cronograma general
 | Splash con Nooby | Presenta a Nooby al abrir la app y le da presencia también dentro de ella. | Una representación que conserva sus rasgos reconocibles. Se permiten nuevas poses o una versión en 3D. | La organización entrega los recursos gráficos y el equipo decide cómo presentar a Nooby (preguntas 6 y 16). |
 | Registro e inicio de sesión | Permite el registro con correo o con Google, sin validar el pago de la entrada ni la inscripción al evento. El flujo de inicio de sesión queda en la sección 9. | El registro requiere nombre, correo y teléfono. | La persona proporciona sus datos al registrarse (pregunta 7). |
 | Agenda | Permite consultar el cronograma general del hackatón. | Cada charla con su horario y lugar. | La organización entrega la agenda definitiva y el administrador la carga antes del evento (preguntas 4 y 8). |
-| Retos | Permite consultar información general de la edición. | Información como la cantidad de retos. La organización explica los detalles presencialmente. | Por definir en la sección 9 (preguntas 3 y 9). |
-| Mapa interactivo | Permite ubicar en el campus los espacios indicados en la agenda. | Un mapa basado en el plano numerado de referencia. El equipo decide qué aparece al tocar un punto. | Por definir en la sección 9 (pregunta 10). |
-| Auspiciantes y mentores | Abre la ficha de un auspiciante al seleccionar su logo, registra las visitas a cada ficha y permite consultar dónde encontrar a cada mentor. | Una ficha para conocer cada marca, con video opcional, y fichas de mentores con su ubicación durante el evento. El botón «Contactar por WhatsApp» aparece únicamente con autorización del mentor. | Por definir en la sección 9 (preguntas 11 y 12). |
+| Retos | Permite consultar información general de la edición. | Información como la cantidad de retos. La organización explica los detalles presencialmente. | Supuesto del equipo: administración actualiza el contenido validado por la organización (preguntas 3 y 9). |
+| Mapa interactivo | Permite ubicar en el campus los espacios indicados en la agenda. | Un mapa basado en el plano numerado de referencia. El equipo decide qué aparece al tocar un punto. | Supuesto del equipo: administración actualiza el plano y las ubicaciones con información de la organización (pregunta 10). |
+| Auspiciantes y mentores | Abre la ficha de un auspiciante al seleccionar su logo, registra las visitas a cada ficha y permite consultar dónde encontrar a cada mentor. | Una ficha para conocer cada marca, con video opcional, y fichas de mentores con su ubicación durante el evento. El botón «Contactar por WhatsApp» aparece únicamente con autorización del mentor. | Supuesto del equipo: administración mantiene las fichas y verifica la autorización de cada mentor (preguntas 11 y 12). |
 | Anuncios | Reúne los avisos generales y envía una notificación push cuando la organización marca un aviso como importante y la persona tiene las notificaciones habilitadas. | Todos los avisos generales. Las notificaciones pueden avisar del inicio de una charla o de la finalización de un reto con el teléfono bloqueado. | La organización marca los avisos importantes. La responsabilidad de redactarlos y publicarlos queda en la sección 9 (pregunta 13). |
 | Perfil | Permite consultar los datos de la cuenta y contempla su desactivación y reactivación. | Nombre, correo y teléfono. El correo es privado y queda oculto a los demás usuarios generales. | La persona proporciona los datos en el registro. Los campos que podrá editar quedan en la sección 9 (preguntas 7, 14 y 15). |
 
@@ -72,7 +72,15 @@ Interact2Hack es un hackatón que se realiza en un campus. Su cronograma general
 - La formación de equipos, la asignación y explicación detallada de retos, y la entrega final se gestionan fuera de la app (preguntas 3 y 9).
 - El flujo para cambiar una charla de sala en vivo queda fuera de la primera versión (pregunta 4).
 
-La prioridad de apertura de las demás funciones descritas queda en la sección 9.
+### Prioridades adicionales propuestas por el equipo
+
+| Prioridad | Alcance propuesto |
+|---|---|
+| Apertura | Bienvenida con Nooby, registro por correo con nombre, correo y teléfono, perfil con consulta de datos propios, avisos generales y administración básica de los contenidos de apertura. |
+| Durante el evento | Fichas de auspiciantes y mentores, visitas a fichas, contacto autorizado y notificaciones de avisos importantes. |
+| Después de la apertura | Acceso con Google, edición y desactivación/reactivación de cuenta y exportación a Excel, sujetos a validar el acceso y los datos autorizados. |
+
+El pase QR, las tutorías, los premios y la selección de reto se muestran como propuestas del prototipo del Avance 3. Su inclusión y prioridad en el producto se deben validar con la organización.
 
 ## 7. Requisitos no funcionales
 
@@ -103,7 +111,7 @@ La organización valida acceso, responsables editoriales, fichas de jueces, cuen
 - **Acceso.** Queda por definir el flujo de inicio de sesión y qué secciones se pueden consultar sin una cuenta (preguntas 1 y 7).
 - **Nooby.** El equipo debe elegir la presentación de apertura y concretar dónde aparecerá la mascota dentro de la app (preguntas 6 y 16).
 - **Mapa.** El equipo debe decidir qué muestra cada punto al tocarlo. Sigue pendiente definir cómo se usa el mapa con un lector de pantalla (preguntas 10 y 17).
-- **Responsables editoriales.** Queda por definir quién carga y actualiza la información de retos, mapa y fichas de auspiciantes, mentores y jueces, así como quién redacta y publica los avisos generales (preguntas 1, 3, 9–13).
+- **Responsables editoriales.** Validar el supuesto de administración de retos, mapa y fichas de auspiciantes y mentores. Acordar el responsable de las fichas de jueces y de redactar y publicar los avisos generales (preguntas 1, 3, 9–13).
 - **Fichas de jueces.** Queda por definir dónde se consultarán y qué mostrarán (pregunta 1).
 - **Cuenta.** Queda pendiente definir qué campos del perfil podrá editar el usuario y cómo se inicia la desactivación (pregunta 14).
 - **Exportación a Excel.** Queda pendiente precisar si incluirá el correo y quién podrá acceder al archivo (pregunta 15).
