@@ -66,7 +66,7 @@ Tamaño de texto, interlínea y peso aparecen en ese orden. La familia es `syste
 | Pantalla | Componentes |
 |---|---|
 | Splash | Bienvenida con el logo oficial y Nooby en pose de celebración. Presentación estática. |
-| Registro | Encabezado, CampoTexto para nombre, correo y teléfono, Boton para registro por correo o Google y EstadoPantalla. |
+| Registro | Encabezado, CampoTexto con etiquetas visibles para nombre, correo y teléfono, Boton y EstadoPantalla. En el prototipo de registro por correo también se muestran contraseña y elección de reto. El inicio de sesión es un formulario separado. |
 | Agenda | Encabezado, TarjetaActividad, Navegacion, EstadoPantalla. |
 | Retos | Encabezado, TarjetaReto, Navegacion, EstadoPantalla. |
 | Mapa | Encabezado, PuntoMapa, Navegacion, EstadoPantalla. La lista textual es una propuesta a validar. |
