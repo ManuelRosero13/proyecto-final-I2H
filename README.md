@@ -1,16 +1,22 @@
-# Interact2Hack · Avance 2
+# Interact2Hack · Avances 2 y 3
 
 **Integrantes:** Manuel Rosero y Geovana Montenegro.
 
-Este repositorio reúne la definición del producto y el sistema de diseño de la app del hackatón.
+Manuel Rosero y Geovana Montenegro presentan la definición del producto, el sistema de diseño y el prototipo del hackatón.
 
 - [Respuestas del cliente](docs/cliente/respuestas.md)
 - [PRD de Interact2Hack](docs/prd/interact2hack.md)
 - [Brief de diseño](docs/diseno/BRIEF.md)
 - [Brand board](docs/diseno/brand-board.html)
 - [Especificación del sistema de diseño](DESIGN.md)
+- [Prototipo Expo y cuentas de prueba](app-expo/README.md)
+- [Preguntas abiertas para la revisión del Avance 3](docs/prd/preguntas-avance-3.md)
 
-Para ver el brand board, clona o descarga el repositorio completo, conserva las carpetas y abre `docs/diseno/brand-board.html` en el navegador. Las imágenes y las fuentes se resuelven localmente.
+Descarga `docs/diseno/brand-board.html` y ábrelo en el navegador. El HTML incluye sus imágenes. El prototipo conserva la interfaz Señal Neón y los flujos del ZIP, documentados en [su propio DESIGN.md](app-expo/DESIGN.md).
+
+## Demostración en Expo Go
+
+Desde `app-expo`, ejecuta `npm ci` y después `npx expo start`. Abre el QR de Expo con un dispositivo compatible. Para abrir la versión web, usa `npm run web`. Para ver una publicación de administración como estudiante, cambia de cuenta en el mismo dispositivo o navegador. Los datos de demostración se guardan localmente.
 
 ## Uso de IA
 
