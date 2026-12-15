@@ -14,9 +14,6 @@ export default function LayoutEstudiante() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }}>
       <Stack.Screen name="(principal)" />
-      <Stack.Screen name="perfil" />
-      <Stack.Screen name="reto" />
-      <Stack.Screen name="anuncios" />
       <Stack.Screen name="premios" />
     </Stack>
   );

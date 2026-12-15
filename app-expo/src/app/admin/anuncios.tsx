@@ -15,6 +15,7 @@ export default function AnunciosAdmin() {
   const [mensaje, setMensaje] = useState('');
   const [urgente, setUrgente] = useState(false);
   const [error, setError] = useState<string | undefined>();
+  const [guardando, setGuardando] = useState(false);
 
   return (
     <Pantalla>
@@ -26,12 +27,16 @@ export default function AnunciosAdmin() {
       <View style={{ height: 12 }} />
       <Boton
         texto="Publicar aviso"
-        alPresionar={() => {
+        cargando={guardando}
+        alPresionar={async () => {
           if (!titulo.trim() || !mensaje.trim()) {
             setError('Escribe el título y el mensaje.');
             return;
           }
-          publicarAnuncio({ titulo: titulo.trim(), mensaje: mensaje.trim(), urgente, cuando: etiquetaAhora() });
+          setGuardando(true);
+          const resultado = await publicarAnuncio({ titulo: titulo.trim(), mensaje: mensaje.trim(), urgente, cuando: etiquetaAhora() });
+          setGuardando(false);
+          if (resultado === false) return;
           setTitulo('');
           setMensaje('');
           setUrgente(false);

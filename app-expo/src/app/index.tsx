@@ -36,5 +36,5 @@ export default function InicioApp() {
 
   if (!sesion) return <Redirect href="/entrar" />;
   if (sesion.rol === 'admin') return <Redirect href="/admin/panel" />;
-  return <Redirect href="/estudiante/inicio" />;
+  return <Redirect href="/estudiante/agenda" />;
 }

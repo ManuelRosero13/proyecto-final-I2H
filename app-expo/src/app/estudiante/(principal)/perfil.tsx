@@ -1,5 +1,4 @@
 import { Text, View } from 'react-native';
-import { router } from 'expo-router';
 import { useDatos } from '@/datos/Almacen';
 import { Boton } from '@/components/Boton';
 import { Encabezado } from '@/components/Encabezado';
@@ -14,7 +13,7 @@ export default function PerfilEstudiante() {
 
   return (
     <Pantalla>
-      <Encabezado etiqueta="Perfil" titulo={sesion?.nombre ?? 'Perfil'} alVolver={() => router.back()} />
+      <Encabezado etiqueta="Perfil" titulo={sesion?.nombre ?? 'Perfil'} />
       <Fila etiqueta="Correo" valor={sesion?.correo ?? ''} />
       <Fila etiqueta="Teléfono" valor={sesion?.telefono ?? ''} />
       <Fila etiqueta="Reto" valor={reto?.titulo ?? 'Sin asignar'} />

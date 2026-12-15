@@ -16,6 +16,7 @@ export default function PremiosAdmin() {
   const [lugar, setLugar] = useState('Teatro Calderón de la Barca');
   const [retoId, setRetoId] = useState('todos');
   const [error, setError] = useState<string | undefined>();
+  const [guardando, setGuardando] = useState(false);
   const [confirmar, setConfirmar] = useState<string | null>(null);
   const opciones = [{ id: 'todos', texto: 'Todos' }, ...retos.map((reto) => ({ id: reto.id, texto: reto.titulo }))];
 
@@ -31,12 +32,16 @@ export default function PremiosAdmin() {
       <View style={{ height: 16 }} />
       <Boton
         texto="Publicar premio"
-        alPresionar={() => {
+        cargando={guardando}
+        alPresionar={async () => {
           if (!titulo.trim() || !detalle.trim()) {
             setError('Escribe el premio y qué significa.');
             return;
           }
-          publicarPremio({ titulo: titulo.trim(), detalle: detalle.trim(), lugar: lugar.trim() || 'Por confirmar', retoId });
+          setGuardando(true);
+          const resultado = await publicarPremio({ titulo: titulo.trim(), detalle: detalle.trim(), lugar: lugar.trim() || 'Por confirmar', retoId });
+          setGuardando(false);
+          if (resultado === false) return;
           setTitulo('');
           setDetalle('');
           setError(undefined);

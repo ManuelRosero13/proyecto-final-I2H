@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esTitular(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function esAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /usuarios/{uid} {
+      allow get: if esTitular(uid) || esAdmin();
+      allow list: if esAdmin();
+      allow create: if esTitular(uid)
+        && request.resource.data.keys().hasOnly(['id', 'nombre', 'correo', 'telefono', 'rol', 'retoId', 'codigo', 'activo'])
+        && request.resource.data.id == uid
+        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.rol == 'estudiante'
+        && request.resource.data.activo == true;
+      allow update: if (esTitular(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activo']))
+        || (esAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['retoId']));
+    }
+
+    match /asistencias/{uid} {
+      allow get: if esTitular(uid) || esAdmin();
+      allow list: if esAdmin();
+      allow create: if esAdmin() && request.resource.data.estudianteId == uid;
+    }
+
+    match /retos/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin()
+        && !request.resource.data.keys().hasAny(['material', 'queHacer']);
+      allow delete: if esAdmin();
+    }
+
+    match /materiales/{id} {
+      allow get: if esAdmin() || (request.auth != null
+        && exists(/databases/$(database)/documents/asistencias/$(request.auth.uid))
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.activo == true
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.retoId == id);
+      allow list, write: if esAdmin();
+    }
+
+    match /{coleccion}/{id} {
+      allow read: if coleccion in ['actividades', 'anuncios', 'premios'];
+      allow write: if esAdmin() && coleccion in ['actividades', 'anuncios', 'premios'];
+    }
+  }
+}

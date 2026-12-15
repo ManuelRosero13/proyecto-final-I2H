@@ -2,6 +2,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { nooby } from '@/marca';
 import { Boton } from '@/components/Boton';
+import { useDatos } from '@/datos/Almacen';
 import { colores, estilos } from '@/tema';
 
 export function EstadoPantalla({
@@ -9,12 +10,17 @@ export function EstadoPantalla({
   mensaje,
   accion,
   textoAccion,
+  esperaContenido = false,
 }: {
   tipo: 'vacio' | 'error';
   mensaje: string;
   accion?: () => void;
   textoAccion?: string;
+  esperaContenido?: boolean;
 }) {
+  const { cargandoContenido, errorContenido } = useDatos();
+  if (tipo === 'vacio' && esperaContenido && (cargandoContenido || errorContenido)) return null;
+
   return (
     <View style={{ alignItems: 'flex-start', paddingVertical: 24 }}>
       {tipo === 'vacio' ? (

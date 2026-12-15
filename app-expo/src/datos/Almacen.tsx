@@ -34,8 +34,14 @@ export function normalizarCodigo(entrada: string) {
   return codigo.trim().toUpperCase();
 }
 
-type Datos = {
+type Guardado = void | Promise<boolean>;
+
+export type Datos = {
   listo: boolean;
+  conectado?: boolean;
+  cargandoContenido?: boolean;
+  errorContenido?: string;
+  reintentar?: () => void;
   sesion: Usuario | null;
   usuarios: Usuario[];
   retos: Reto[];
@@ -43,26 +49,31 @@ type Datos = {
   premios: Premio[];
   anuncios: Anuncio[];
   asistencias: Asistencia[];
-  entrar: (correo: string, clave: string) => string | null;
-  registrar: (datos: RegistroNuevo) => string | null;
-  salir: () => void;
+  entrar: (correo: string, clave: string) => string | null | Promise<string | null>;
+  entrarConGoogle?: () => Promise<string | null>;
+  perfilGoogle?: { correo: string; nombre: string };
+  completarPerfilGoogle?: (datos: Omit<RegistroNuevo, 'correo' | 'clave'>) => Promise<string | null>;
+  registrar: (datos: RegistroNuevo) => string | null | Promise<string | null>;
+  salir: () => void | Promise<void>;
   desactivar: () => void;
-  publicarActividad: (actividad: Omit<Actividad, 'id'>) => void;
-  actualizarActividad: (actividad: Actividad) => void;
+  publicarActividad: (actividad: Omit<Actividad, 'id'>) => Guardado;
+  actualizarActividad: (actividad: Actividad) => Guardado;
   quitarActividad: (id: string) => void;
-  publicarPremio: (premio: Omit<Premio, 'id'>) => void;
+  publicarPremio: (premio: Omit<Premio, 'id'>) => Guardado;
   quitarPremio: (id: string) => void;
-  publicarAnuncio: (anuncio: Omit<Anuncio, 'id'>) => void;
+  publicarAnuncio: (anuncio: Omit<Anuncio, 'id'>) => Guardado;
   quitarAnuncio: (id: string) => void;
-  guardarReto: (reto: Reto) => void;
-  crearReto: (reto: Omit<Reto, 'id' | 'numero'>) => void;
+  guardarReto: (reto: Reto) => Guardado;
+  crearReto: (reto: Omit<Reto, 'id' | 'numero'>) => Guardado;
   asignarReto: (usuarioId: string, retoId: string) => void;
   buscarPase: (codigo: string) => Usuario | null;
-  confirmarAsistencia: (codigo: string) => 'ok' | 'ya' | 'no';
+  confirmarAsistencia: (codigo: string) => ResultadoAsistencia | Promise<ResultadoAsistencia>;
   restablecer: () => void;
 };
 
-const Contexto = createContext<Datos | null>(null);
+type ResultadoAsistencia = 'ok' | 'ya' | 'no' | 'error';
+
+export const Contexto = createContext<Datos | null>(null);
 
 export function DatosProvider({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoGuardado | null>(null);

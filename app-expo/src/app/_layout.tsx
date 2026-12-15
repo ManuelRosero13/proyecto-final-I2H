@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -6,6 +6,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, BigShouldersDisplay_900Black } from '@expo-google-fonts/big-shoulders-display';
 import { Sora_400Regular, Sora_600SemiBold } from '@expo-google-fonts/sora';
 import { DatosProvider } from '@/datos/Almacen';
+import { DatosFirebase } from '@/datos/DatosFirebase';
+import { firebase } from '@/datos/firebase';
 import { colores } from '@/tema';
 
 const temaNavegacion = {
@@ -20,6 +22,11 @@ const temaNavegacion = {
     notification: colores.acento,
   },
 };
+
+function Proveedor({ children }: { children: ReactNode }) {
+  if (firebase) return <DatosFirebase conexion={firebase}>{children}</DatosFirebase>;
+  return <DatosProvider>{children}</DatosProvider>;
+}
 
 export default function Root() {
   const [loaded, error] = useFonts({
@@ -59,12 +66,12 @@ export default function Root() {
 
   return (
     <SafeAreaProvider>
-      <DatosProvider>
+      <Proveedor>
         <StatusBar style="light" />
         <ThemeProvider value={temaNavegacion}>
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }} />
         </ThemeProvider>
-      </DatosProvider>
+      </Proveedor>
     </SafeAreaProvider>
   );
 }

@@ -31,7 +31,7 @@ export default function Verificar() {
     }, []),
   );
 
-  function aplicar(entrada: string) {
+  async function aplicar(entrada: string) {
     const encontrada = buscarPase(entrada);
     setCodigo(entrada);
     if (!encontrada) {
@@ -40,7 +40,12 @@ export default function Verificar() {
       setError('No hay un pase con ese código.');
       return false;
     }
-    const resultado = confirmarAsistencia(entrada);
+    const resultado = await confirmarAsistencia(entrada);
+    if (resultado === 'error' || resultado === 'no') {
+      setAviso(undefined);
+      setError('No pudimos confirmar el pase. Revisa el código y reintenta.');
+      return false;
+    }
     setPersona(encontrada);
     setError(undefined);
     setAviso(
@@ -68,10 +73,10 @@ export default function Verificar() {
     setCamara(true);
   }
 
-  function alEscanear(data: string) {
+  async function alEscanear(data: string) {
     if (bloqueo.current) return;
     bloqueo.current = true;
-    const valido = aplicar(data);
+    const valido = await aplicar(data);
     if (valido) {
       setCamara(false);
       return;

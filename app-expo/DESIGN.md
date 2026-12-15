@@ -89,7 +89,7 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Etiqueta arriba (`texto.etiqueta`), borde de 2 `bordeControl` sobre `superficie`; con error, borde y mensaje en `error` con "✕".
 
 ### `BarraPestanas`
-- Cinco pestañas: Agenda, Retos, Mapa, Anuncios, Aliados. El perfil se abre desde el círculo del encabezado.
+- Ocho destinos en dos filas para móvil: Agenda, Retos, Mapa, Anuncios, Pase, Perfil, Auspiciantes y Mentores. En pantallas anchas aparecen en la barra lateral. Las iniciales del encabezado también abren Perfil.
 - Activa: ícono y texto en `texto`, con un punto de 6 `acento` encima. Inactivas: `textoSuave`. Cada pestaña mide al menos 44.
 
 ### `EncabezadoPantalla`
@@ -126,7 +126,7 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 | Agenda | `EncabezadoPantalla` · selector de día (chips) · lista de `TarjetaActividad` con la actividad en curso resaltada |
 | Retos | `EncabezadoPantalla` · lista de `TarjetaReto` · detalle con `Boton` primario |
 | Mapa | `EncabezadoPantalla` · mapa interactivo · leyenda con chips |
-| Auspiciantes y mentores | `EncabezadoPantalla` · muro de `TarjetaAliado` por nivel · lista de mentores |
+| Auspiciantes y Mentores | Pantallas separadas con `EncabezadoPantalla` y un estado vacío con Nooby mientras se preparan las fichas. |
 | Anuncios | `EncabezadoPantalla` · lista de `TarjetaAnuncio`, urgentes primero |
 | Perfil | `EncabezadoPantalla` · nombre y datos de la persona · `Boton` enlace "Cerrar sesión" |
 

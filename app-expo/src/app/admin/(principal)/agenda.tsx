@@ -19,6 +19,7 @@ export default function AgendaAdmin() {
   const [form, setForm] = useState(VACIO);
   const [editando, setEditando] = useState<string | null>(null);
   const [error, setError] = useState<string | undefined>();
+  const [guardando, setGuardando] = useState(false);
   const [confirmar, setConfirmar] = useState<string | null>(null);
 
   const opcionesReto = [{ id: 'todos', texto: 'Todos' }, ...retos.map((reto) => ({ id: reto.id, texto: reto.titulo }))];
@@ -28,7 +29,7 @@ export default function AgendaAdmin() {
     setForm((actual) => ({ ...actual, [campo]: valor }));
   }
 
-  function guardar() {
+  async function guardar() {
     if (!form.titulo.trim()) {
       setError('Escribe el nombre de la actividad.');
       return;
@@ -46,8 +47,10 @@ export default function AgendaAdmin() {
       return;
     }
     const datos = { ...form, titulo: form.titulo.trim(), lugar: form.lugar.trim() };
-    if (editando) actualizarActividad({ ...datos, id: editando });
-    else publicarActividad(datos);
+    setGuardando(true);
+    const resultado = editando ? await actualizarActividad({ ...datos, id: editando }) : await publicarActividad(datos);
+    setGuardando(false);
+    if (resultado === false) return;
     setForm(VACIO);
     setEditando(null);
     setError(undefined);
@@ -102,7 +105,7 @@ export default function AgendaAdmin() {
         alElegir={(id) => cambiar('reservado', id === 'si')}
       />
       <View style={{ height: 16 }} />
-      <Boton texto={editando ? 'Guardar cambios' : 'Publicar en la agenda'} alPresionar={guardar} />
+      <Boton texto={editando ? 'Guardar cambios' : 'Publicar en la agenda'} cargando={guardando} alPresionar={guardar} />
       {editando ? (
         <View style={{ marginTop: 12 }}>
           <Boton

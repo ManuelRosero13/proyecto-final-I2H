@@ -16,7 +16,7 @@ export default function PremiosEstudiante() {
     <Pantalla>
       <Encabezado etiqueta={reto ? `Reto ${reto.titulo}` : 'Premios'} titulo="Premios" alVolver={() => router.back()} />
       {propios.length === 0 ? (
-        <EstadoPantalla tipo="vacio" mensaje="Todavía no hay premios. Te avisamos apenas la organización publique uno." />
+        <EstadoPantalla tipo="vacio" esperaContenido mensaje="Todavía no hay premios. Vuelve más tarde para revisar las novedades." />
       ) : (
         propios.map((premio) => (
           <View key={premio.id} style={{ borderTopWidth: 1, borderTopColor: colores.borde, paddingVertical: 14 }}>

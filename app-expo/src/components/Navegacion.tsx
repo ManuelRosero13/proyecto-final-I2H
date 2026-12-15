@@ -25,10 +25,12 @@ export function BarraInferior({
   items: ItemNav[];
 }) {
   const insets = useSafeAreaInsets();
+  const dosFilas = items.length === 8;
   return (
     <View
       style={{
         flexDirection: 'row',
+        flexWrap: dosFilas ? 'wrap' : 'nowrap',
         backgroundColor: colores.superficie,
         borderTopWidth: 1,
         borderTopColor: colores.borde,
@@ -51,7 +53,7 @@ export function BarraInferior({
               const evento = emitter.emit({ type: 'tabPress', target: ruta.key, canPreventDefault: true });
               if (!activo && !evento.defaultPrevented) navigateToTab(ruta.key);
             }}
-            style={{ flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
+            style={{ flexBasis: dosFilas ? '25%' : 0, flexGrow: dosFilas ? 0 : 1, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
           >
             <IconoTab nombre={item.icono} color={activo ? colores.texto : colores.textoSuave} activo={activo} />
             <Text style={{ color: activo ? colores.texto : colores.textoSuave, fontFamily: fuentes.fuerte, fontSize: 11, marginTop: 2 }}>

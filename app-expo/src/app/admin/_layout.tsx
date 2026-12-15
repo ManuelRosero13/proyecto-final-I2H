@@ -9,7 +9,7 @@ export default function LayoutAdmin() {
   const { listo, sesion } = useDatos();
   if (!listo) return <View style={{ flex: 1, backgroundColor: colores.fondo }} />;
   if (!sesion) return <Redirect href="/entrar" />;
-  if (sesion.rol !== 'admin') return <Redirect href="/estudiante/inicio" />;
+  if (sesion.rol !== 'admin') return <Redirect href="/estudiante/agenda" />;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }}>

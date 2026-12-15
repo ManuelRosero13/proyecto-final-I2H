@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useDatos } from '@/datos/Almacen';
@@ -8,32 +8,39 @@ import { Pantalla } from '@/components/Pantalla';
 import { colores, estilos, fuentes } from '@/tema';
 
 export default function Registro() {
-  const { listo, sesion, retos, registrar } = useDatos();
-  const [nombre, setNombre] = useState('');
+  const { listo, sesion, retos, registrar, perfilGoogle, completarPerfilGoogle, salir, cargandoContenido, errorContenido } = useDatos();
+  const [nombre, setNombre] = useState<string>();
   const [correo, setCorreo] = useState('');
   const [telefono, setTelefono] = useState('');
   const [clave, setClave] = useState('');
-  const [retoId, setRetoId] = useState('');
+  const [seleccion, setRetoId] = useState('');
+  const retoId = seleccion || retos[0]?.id || '';
+  const sinRetos = retos.length === 0 && !cargandoContenido && !errorContenido;
+  const guardarSinReto = Boolean(perfilGoogle && sinRetos);
   const [error, setError] = useState<string | undefined>();
-
-  useEffect(() => {
-    if (!retoId && retos[0]) setRetoId(retos[0].id);
-  }, [retoId, retos]);
+  const [enviando, setEnviando] = useState(false);
 
   if (!listo) return <View style={{ flex: 1, backgroundColor: colores.fondo }} />;
   if (sesion?.rol === 'admin') return <Redirect href="/admin/panel" />;
-  if (sesion?.rol === 'estudiante') return <Redirect href="/estudiante/inicio" />;
+  if (sesion?.rol === 'estudiante') return <Redirect href="/estudiante/agenda" />;
 
   return (
     <Pantalla>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver" style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+      <Pressable onPress={async () => {
+        if (perfilGoogle) {
+          await salir();
+          router.replace('/entrar');
+        } else {
+          router.back();
+        }
+      }} accessibilityRole="button" accessibilityLabel={perfilGoogle ? 'Cancelar acceso con Google' : 'Volver'} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
         <Text style={{ color: colores.primario, fontFamily: fuentes.fuerte, fontSize: 15 }}>← Volver</Text>
       </Pressable>
-      <Text style={estilos.kicker}>Cuenta nueva</Text>
+      <Text style={estilos.kicker}>{perfilGoogle ? 'Completa tu perfil de Google' : 'Cuenta nueva'}</Text>
       <Text accessibilityRole="header" maxFontSizeMultiplier={1.3} style={[estilos.titulo, { marginTop: 4, marginBottom: 8 }]}>
-        Elige tu reto
+        {guardarSinReto ? 'Completa tu perfil' : 'Elige tu reto'}
       </Text>
-      <Text style={[estilos.nota, { marginBottom: 16 }]}>Al entrar vas a ver solo este reto, más las actividades generales.</Text>
+      {!guardarSinReto ? <Text style={[estilos.nota, { marginBottom: 16 }]}>Al entrar vas a ver solo este reto, más las actividades generales.</Text> : null}
       {retos.map((reto) => {
         const activo = reto.id === retoId;
         return (
@@ -60,15 +67,27 @@ export default function Registro() {
         );
       })}
       <View style={{ height: 8 }} />
-      <CampoTexto etiqueta="Nombre" valor={nombre} alCambiar={setNombre} capitalizacion="words" />
-      <CampoTexto etiqueta="Correo" valor={correo} alCambiar={setCorreo} teclado="email-address" capitalizacion="none" />
-      <CampoTexto etiqueta="Teléfono" valor={telefono} alCambiar={setTelefono} teclado="phone-pad" />
-      <CampoTexto etiqueta="Contraseña" valor={clave} alCambiar={setClave} seguro capitalizacion="none" ayuda="Mínimo 6 caracteres." error={error} />
+      <CampoTexto etiqueta="Nombre" valor={nombre ?? perfilGoogle?.nombre ?? ''} alCambiar={setNombre} capitalizacion="words" />
+      {perfilGoogle ? <Text style={[estilos.nota, { marginBottom: 16 }]}>Correo de Google: {perfilGoogle.correo}</Text> : (
+        <CampoTexto etiqueta="Correo" valor={correo} alCambiar={setCorreo} teclado="email-address" capitalizacion="none" />
+      )}
+      <CampoTexto etiqueta="Teléfono" valor={telefono} alCambiar={setTelefono} teclado="phone-pad" error={perfilGoogle ? error : undefined} />
+      {perfilGoogle ? null : <CampoTexto etiqueta="Contraseña" valor={clave} alCambiar={setClave} seguro capitalizacion="none" ayuda="Mínimo 6 caracteres." error={error} />}
+      {sinRetos ? <Text style={[estilos.nota, { marginBottom: 16 }]}>{guardarSinReto
+        ? 'Todavía no hay retos publicados. Puedes guardar tu perfil ahora y la organización podrá asignarte un reto después.'
+        : 'Todavía no hay retos publicados. Vuelve cuando la organización publique uno.'}</Text> : null}
       <Boton
-        texto="Crear cuenta"
-        alPresionar={() => {
-          const mensaje = registrar({ nombre, correo, telefono, clave, retoId });
+        texto={perfilGoogle ? 'Guardar perfil' : 'Crear cuenta'}
+        cargando={enviando}
+        deshabilitado={!retoId && !guardarSinReto}
+        alPresionar={async () => {
+          setEnviando(true);
+          const datos = { nombre: nombre ?? perfilGoogle?.nombre ?? '', telefono, retoId };
+          const mensaje = perfilGoogle && completarPerfilGoogle
+            ? await completarPerfilGoogle(datos)
+            : await registrar({ ...datos, correo, clave });
           setError(mensaje ?? undefined);
+          setEnviando(false);
         }}
       />
     </Pantalla>

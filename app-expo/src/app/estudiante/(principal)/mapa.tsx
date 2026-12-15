@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Linking from 'expo-linking';
+import { Image } from 'expo-image';
 import { useDatos } from '@/datos/Almacen';
 import { Boton } from '@/components/Boton';
 import { Encabezado, iniciales } from '@/components/Encabezado';
@@ -9,7 +10,8 @@ import { MapaCampus } from '@/components/MapaCampus';
 import { Pantalla } from '@/components/Pantalla';
 import { edificioPorId, edificios } from '@/datos/campus';
 import { elegirSiguiente, paraReto, useAhora } from '@/datos/tiempo';
-import { colores, estilos, fuentes } from '@/tema';
+import { noobyMapa } from '@/marca';
+import { colores, espacio, estilos, fuentes } from '@/tema';
 
 export default function Mapa() {
   const { sesion, actividades } = useDatos();
@@ -24,6 +26,7 @@ export default function Mapa() {
 
   const edificio = edificioPorId(elegido);
   const esSiguiente = siguientes?.actividad.edificioId === edificio.id;
+  const consulta = encodeURIComponent(edificio.busqueda);
 
   return (
     <Pantalla>
@@ -33,9 +36,12 @@ export default function Mapa() {
         alPerfil={() => router.push('/estudiante/perfil')}
         inicialesPerfil={iniciales(sesion?.nombre ?? '')}
       />
-      <Text style={[estilos.nota, { marginBottom: 16 }]}>
-        Guía para caminar desde la portería. La portería está abajo en el plano. Confirma el salón en la agenda.
-      </Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: espacio.m, marginBottom: espacio.l }}>
+        <Image source={noobyMapa} style={{ width: 56, height: 64 }} contentFit="contain" accessible={false} />
+        <Text style={[estilos.nota, { flex: 1 }]}>
+          Toca un pin o elige un lugar en Espacios para consultar cómo llegar desde la portería.
+        </Text>
+      </View>
 
       {siguientes ? (
         <View style={{ marginBottom: 16 }}>
@@ -69,7 +75,7 @@ export default function Mapa() {
         </View>
       ))}
       <View style={{ marginTop: 20 }}>
-        <Boton texto="Abrir en Google Maps" variante="secundario" alPresionar={() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(edificio.busqueda)}`)} />
+        <Boton texto="Abrir en Google Maps" variante="secundario" alPresionar={() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${consulta}`)} />
       </View>
 
       <Text style={[estilos.kicker, { marginTop: 28 }]}>Espacios</Text>

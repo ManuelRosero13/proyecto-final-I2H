@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useDatos } from '@/datos/Almacen';
@@ -15,34 +15,22 @@ const VACIO = { titulo: '', resumen: '', queHacer: '', categorias: '', edificioI
 
 export default function RetosAdmin() {
   const { retos, guardarReto, crearReto } = useDatos();
-  const [elegido, setElegido] = useState<string>('nuevo');
+  const [seleccion, setElegido] = useState<string>();
+  const elegido = seleccion ?? retos[0]?.id ?? 'nuevo';
   const actual = retos.find((reto) => reto.id === elegido);
-  const [form, setForm] = useState(VACIO);
+  const [borrador, setForm] = useState<typeof VACIO>();
+  const form = borrador ?? (actual ? aForm(actual) : VACIO);
   const [error, setError] = useState<string | undefined>();
   const [aviso, setAviso] = useState<string | undefined>();
+  const [guardando, setGuardando] = useState(false);
   const lugares = edificios.map((edificio) => ({ id: edificio.id, texto: edificio.nombre }));
-  const inicio = useRef(false);
-
-  useEffect(() => {
-    if (inicio.current) return;
-    const primero = retos[0];
-    if (!primero) return;
-    inicio.current = true;
-    setElegido(primero.id);
-    setForm(aForm(primero));
-  }, [retos]);
-
   function cargar(id: string) {
     setElegido(id);
     setError(undefined);
-    if (id === 'nuevo') setForm(VACIO);
-    else {
-      const reto = retos.find((item) => item.id === id);
-      if (reto) setForm(aForm(reto));
-    }
+    setForm(undefined);
   }
 
-  function guardar() {
+  async function guardar() {
     if (!form.titulo.trim() || !form.resumen.trim() || !form.queHacer.trim() || !form.material.trim()) {
       setError('Escribe el título, el resumen, qué hay que hacer y el material de quien pagó.');
       return;
@@ -60,8 +48,11 @@ export default function RetosAdmin() {
       sala: form.sala.trim() || 'Sala 1',
       material: form.material.trim(),
     };
-    if (elegido === 'nuevo') crearReto(datos);
-    else if (actual) guardarReto({ ...actual, ...datos });
+    setAviso(undefined);
+    setGuardando(true);
+    const resultado = elegido === 'nuevo' ? await crearReto(datos) : actual && await guardarReto({ ...actual, ...datos });
+    setGuardando(false);
+    if (resultado === false) return;
     setError(undefined);
     setAviso(elegido === 'nuevo' ? 'Reto creado. Asígnale estudiantes desde el panel.' : 'Cambios guardados.');
   }
@@ -90,7 +81,7 @@ export default function RetosAdmin() {
       <Text style={[estilos.etiqueta, { marginBottom: 8 }]}>Dónde es la mentoría</Text>
       <FilaChips opciones={lugares} valor={form.edificioId} alElegir={(id) => setForm({ ...form, edificioId: id })} />
       <View style={{ height: 16 }} />
-      <Boton texto={elegido === 'nuevo' ? 'Crear reto' : 'Guardar reto'} alPresionar={guardar} />
+      <Boton texto={elegido === 'nuevo' ? 'Crear reto' : 'Guardar reto'} cargando={guardando} alPresionar={guardar} />
       {aviso ? <Text style={[estilos.nota, { marginTop: 12 }]}>{aviso}</Text> : null}
       {elegido !== 'nuevo' ? (
         <Pressable onPress={() => cargar('nuevo')} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center', marginTop: 8 }}>
