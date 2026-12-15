@@ -24,7 +24,7 @@ Para sincronizar cuentas y publicaciones con Firebase, copia `app-expo/.env.exam
 
 ## Estado de la entrega
 
-El menú de estudiante tiene ocho destinos. Auspiciantes y Mentores muestran un estado vacío con Nooby hasta que se preparen las fichas. Las notificaciones push y la exportación a Excel quedan pendientes. El equipo comprobó en el iPhone la navegación, el mapa y el panel de administración. La prueba de error y reintento y las capturas que aún faltan se enumeran en el [registro de verificación](docs/capturas/README.md).
+El menú de estudiante tiene ocho destinos. Auspiciantes y Mentores muestran las fichas publicadas desde el panel de administración y un estado vacío con Nooby cuando todavía no hay fichas. Las notificaciones push y la exportación a Excel quedan pendientes. El equipo comprobó en el iPhone la navegación, el mapa y el panel de administración. La prueba de error y reintento y las capturas que aún faltan se enumeran en el [registro de verificación](docs/capturas/README.md).
 
 ## Uso de IA
 

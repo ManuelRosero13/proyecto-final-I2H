@@ -11,6 +11,10 @@ Tomar las capturas en el iPhone con datos de demostración. Este repositorio es 
 
 ## Estados del MVP
 
+Pendiente en Expo Go para las nuevas pantallas de administración: abrir Mentores y Auspiciantes desde Panel, publicar una ficha ficticia en cada sección y editarla. Desde otra sesión de estudiante, comprobar que aparece una sola ficha por publicación y que se actualiza al editarla.
+
+Para verificar la asignación, publicar un mentor de prueba en Apps y comprobar su visibilidad con estudiantes de Apps y Videojuegos. Cambiarlo a General y verificar que ambos lo vean. Para el auspiciante, adjuntar una imagen de prueba con la galería de Expo Go, guardar y comprobar que aparece en estudiante. Repetir al reemplazar y quitar la imagen.
+
 Verificado en Expo Go desde un iPhone: [Agenda con actividades](04-agenda.png), [Auspiciantes sin fichas](10-auspiciantes.png) y [Mentores sin fichas](11-mentores.png). En ambas pantallas vacías aparecen Nooby, el mensaje correspondiente y el indicador de la pestaña activa. Queda pendiente capturar la carga y comprobar el error con recuperación.
 
 La segunda tanda documenta [Retos con mentoría y premios](05-retos.png), [Mapa con cuatro pines y el Hall principal seleccionado](06-mapa.png) y [Anuncios con el aviso de check-in](07-anuncios.png). Manuel confirmó en Expo Go que al cambiar de pin se actualiza «Cómo llegar» y que el botón abre el lugar seleccionado en Google Maps.

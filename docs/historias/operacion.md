@@ -11,3 +11,5 @@
 | Publicar premios del reto. | Propuesta del Avance 3 (§6) | [Gestionar premios](../specs/admin-premios.md) |
 | Confirmar asistencia mediante el QR o el código de un pase de prueba. | D1 y propuesta del Avance 3 (§6) | [Verificar el pase](../specs/verificacion.md) |
 | Consultar el correo propio y conservar el rol al vincular una contraseña a la cuenta de Google. | D1, D7, D14 | [Perfil de administración](../specs/admin-cuenta.md) |
+| Publicar y editar fichas de mentores desde administración. | D1 y D12, supuesto editorial | [Mentores](../specs/admin-mentores.md) |
+| Publicar y editar fichas de auspiciantes desde administración. | D1 y D11, supuesto editorial | [Auspiciantes](../specs/admin-auspiciantes.md) |

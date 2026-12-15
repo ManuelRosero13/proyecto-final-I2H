@@ -113,6 +113,8 @@ El pase QR, las tutorías, los premios y la selección de reto se muestran como 
 
 ## 9. Supuestos y puntos abiertos
 
+- Para la gestión de fichas, se propone que administración publique el nombre y la ubicación de cada mentor y elija si es general o pertenece a un reto. Los estudiantes ven las fichas generales y las de su reto. Cada auspiciante puede tener una imagen junto con su nombre y descripción. Las métricas de visitas, los videos y el contacto autorizado quedan pendientes.
+
 La organización valida acceso, responsables editoriales, fichas de jueces, cuenta, exportación, prioridades y metas. El equipo propone el tratamiento de Nooby y la interacción del mapa. La organización valida con el equipo el recorrido accesible.
 
 - **Datos del evento.** Confirmar con la organización las fechas, la duración, el nombre del campus, el número previsto de asistentes y la conectividad de la sede. La organización entregará la agenda definitiva y los recursos gráficos. Ya se cuenta con un plano numerado de referencia (preguntas 8, 10 y 16).

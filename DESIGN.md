@@ -70,7 +70,7 @@ Tamaño de texto, interlínea y peso aparecen en ese orden. La familia es `syste
 | Agenda | Encabezado, TarjetaActividad, Navegacion, EstadoPantalla. |
 | Retos | Encabezado, TarjetaReto, Navegacion, EstadoPantalla. |
 | Mapa | Encabezado, PuntoMapa, Navegacion, EstadoPantalla. La lista textual es una propuesta a validar. |
-| Auspiciantes y Mentores | Pantallas separadas. Encabezado, Navegacion y EstadoPantalla con Nooby mientras se preparan las fichas. |
+| Auspiciantes y Mentores | Pantallas separadas con encabezado, navegación y fichas de consulta. Nooby acompaña el estado vacío. En administración, cada sección usa un formulario con Campos de texto y botones para publicar o editar. |
 | Anuncios | Encabezado, TarjetaAnuncio, Navegacion, EstadoPantalla con Nooby en vacío. |
 | Perfil | Encabezado, CampoTexto en modo de lectura para datos privados, Navegacion, EstadoPantalla. La edición queda sujeta al PRD. |
 | Pase | Encabezado, PaseQr y Navegacion. Propuesta del Avance 3. |
