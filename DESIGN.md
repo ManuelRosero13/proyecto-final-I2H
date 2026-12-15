@@ -70,11 +70,12 @@ Tamaño de texto, interlínea y peso aparecen en ese orden. La familia es `syste
 | Agenda | Encabezado, TarjetaActividad, Navegacion, EstadoPantalla. |
 | Retos | Encabezado, TarjetaReto, Navegacion, EstadoPantalla. |
 | Mapa | Encabezado, PuntoMapa, Navegacion, EstadoPantalla. La lista textual es una propuesta a validar. |
-| Auspiciantes y mentores | Encabezado, TarjetaAliado, Boton si hay acción autorizada, Navegacion, EstadoPantalla. |
+| Auspiciantes y Mentores | Pantallas separadas. Encabezado, Navegacion y EstadoPantalla con Nooby mientras se preparan las fichas. |
 | Anuncios | Encabezado, TarjetaAnuncio, Navegacion, EstadoPantalla con Nooby en vacío. |
 | Perfil | Encabezado, CampoTexto en modo de lectura para datos privados, Navegacion, EstadoPantalla. La edición queda sujeta al PRD. |
+| Pase | Encabezado, PaseQr y Navegacion. Propuesta del Avance 3. |
 
-La barra principal muestra Agenda, Retos, Mapa y Más. Propón Más para acceder a Anuncios, Aliados y Perfil. El acceso sin cuenta está pendiente.
+La navegación de estudiante contiene Agenda, Retos, Mapa, Anuncios, Pase, Perfil, Auspiciantes y Mentores. En móvil se muestran en dos filas de cuatro y en pantallas anchas se conservan en la barra lateral. Agenda es el destino inicial. El acceso sin cuenta está pendiente.
 
 ## 5. Logo y Nooby
 
