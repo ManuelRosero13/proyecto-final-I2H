@@ -2,6 +2,14 @@
 
 Fuente de las decisiones D1–D18: [respuestas del cliente](../cliente/respuestas.md).
 
+## Control de cambios
+
+| Etapa | Cambios |
+| --- | --- |
+| Avance 2 | Se registraron las decisiones D1–D18, las prioridades y los supuestos. |
+| Avance 3 | Se incorporaron al prototipo el pase QR, las tutorías, los premios y la selección de reto como propuestas del equipo. |
+| Entrega final | Se documentaron los ocho destinos de estudiante, las secciones diferidas, el mapa con pines y el acceso de prueba con Firebase. |
+
 ## 1. Resumen
 
 La app de Interact2Hack permite a cualquier persona interesada consultar información del hackatón. Las tres prioridades para la apertura son consultar la información general de los retos, revisar la agenda y ubicar los espacios del evento en el mapa (preguntas 1 y 2).
@@ -110,7 +118,8 @@ La organización valida acceso, responsables editoriales, fichas de jueces, cuen
 - **Datos del evento.** Confirmar con la organización las fechas, la duración, el nombre del campus, el número previsto de asistentes y la conectividad de la sede. La organización entregará la agenda definitiva y los recursos gráficos. Ya se cuenta con un plano numerado de referencia (preguntas 8, 10 y 16).
 - **Acceso.** Queda por definir el flujo de inicio de sesión y qué secciones se pueden consultar sin una cuenta (preguntas 1 y 7).
 - **Nooby.** El equipo debe elegir la presentación de apertura y concretar dónde aparecerá la mascota dentro de la app (preguntas 6 y 16).
-- **Mapa.** El equipo debe decidir qué muestra cada punto al tocarlo. Sigue pendiente definir cómo se usa el mapa con un lector de pantalla (preguntas 10 y 17).
+- **Mapa.** El equipo propone que los puntos muestren indicaciones y un enlace al lugar en Google Maps. Queda pendiente validar el recorrido con lector de pantalla (preguntas 10 y 17).
+- **Propuestas del prototipo.** El pase QR, la selección de reto al registrarse y los premios están disponibles en la demostración. La organización debe confirmar el alcance de estas funciones para el evento.
 - **Responsables editoriales.** Validar el supuesto de administración de retos, mapa y fichas de auspiciantes y mentores. Acordar el responsable de las fichas de jueces y de redactar y publicar los avisos generales (preguntas 1, 3, 9–13).
 - **Fichas de jueces.** Queda por definir dónde se consultarán y qué mostrarán (pregunta 1).
 - **Cuenta.** Queda pendiente definir qué campos del perfil podrá editar el usuario y cómo se inicia la desactivación (pregunta 14).

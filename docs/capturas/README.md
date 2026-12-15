@@ -17,6 +17,8 @@ La segunda tanda documenta [Retos con mentoría y premios](05-retos.png), [Mapa 
 
 [Pase](08-pase.png) y [Perfil](09-perfil.png) completan las ocho capturas del menú de estudiante. Se usó una cuenta de prueba.
 
+En la computadora se simularon carga, error, reintento y vacío en los componentes compartidos. La prueba confirmó que un error oculta el mensaje de carga, que el botón ejecuta el reintento y que el aviso vacío aparece cuando termina la carga. La recuperación con Firestore en el iPhone sigue pendiente.
+
 | Estado | Pasos en Expo Go | Resultado esperado |
 | --- | --- | --- |
 | Carga | Grabar la pantalla al recargar la app y volver a Agenda. Si Firebase responde rápido, revisar la grabación cuadro por cuadro. | Mientras se esperan los datos se lee «Cargando datos del evento…». Agenda, Retos y Anuncios esperan a que termine la consulta antes de mostrar sus avisos de vacío. |

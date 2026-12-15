@@ -1,12 +1,12 @@
 # Interact2Hack 2027
 
-Prototipo del Avance 3 de Manuel Rosero y Geovana Montenegro. La app del hackatón está hecha con Expo y sigue el [sistema Señal Neón](DESIGN.md). Las decisiones de producto y los temas por validar se registran en el [PRD](../docs/prd/interact2hack.md) y las [preguntas de revisión](../docs/prd/preguntas-avance-3.md).
+App final de Manuel Rosero y Geovana Montenegro. Está hecha con Expo y sigue el [sistema Señal Neón](DESIGN.md). Las decisiones de producto y los temas por validar se registran en el [PRD](../docs/prd/interact2hack.md).
 
 ## Cómo abrirla
 
 ```bash
 npm ci
-npx expo start
+npx expo start --go
 ```
 
 Ejecuta los comandos desde esta carpeta y abre el QR en un dispositivo compatible con el SDK del proyecto. Para probar en el navegador, usa `npm run web`.
@@ -39,7 +39,7 @@ En modo demostración, los datos viven en el dispositivo. Con Firebase configura
 
 Verifica en dos dispositivos: crea una cuenta de estudiante, publica un anuncio desde la sesión de administración y revisa que aparezca en la sesión de estudiante. Tras validar el pase, comprueba que el estudiante recibe el material de su reto. Los valores de configuración local y las credenciales de servicio quedan fuera de Git.
 
-En Expo web, **Continuar con Google** usa el proveedor del proyecto Firebase. Habilita Google en Authentication y autoriza el dominio desde el que sirves la app. El primer acceso pide completar el teléfono y elegir un reto cuando la organización ya los publicó. En Expo Go se usa correo y contraseña. Para el flujo nativo de Google se requiere un build de desarrollo y sus clientes OAuth.
+En Expo web, **Continuar con Google** usa el proveedor del proyecto Firebase. Habilita Google en Authentication y autoriza el dominio desde el que sirves la app. El primer acceso pide completar el teléfono y elegir un reto cuando la organización ya los publicó. En Expo Go se usa correo y contraseña. Si la cuenta de administración se creó con Google, se puede vincular una contraseña desde el perfil de administración en web.
 
 ## Mapa del campus
 
