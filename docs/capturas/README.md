@@ -4,9 +4,9 @@ Tomar las capturas en el iPhone con datos de demostración. Este repositorio es 
 
 | Flujo | Capturas previstas |
 | --- | --- |
-| Acceso | `01-splash.png`, `02-inicio-sesion.png`, `03-registro.png` |
-| Estudiante | `04-agenda.png`, `05-retos.png`, `06-mapa.png`, `07-anuncios.png`, `08-pase.png`, `09-perfil.png`, `10-auspiciantes.png`, `11-mentores.png`, `12-premios.png` |
-| Administración | `13-admin-panel.png`, `14-admin-agenda.png`, `15-admin-verificar.png`, `16-admin-premios.png`, `17-admin-anuncios.png`, `18-admin-retos.png`, `19-admin-perfil.png` |
+| Acceso | [Bienvenida](01-splash.jpeg), [inicio de sesión](02-inicio-sesion.jpeg) y [registro](03-registro.jpeg) |
+| Estudiante | Ocho destinos documentados. Los premios visibles desde el menú ya aparecen en [Retos](05-retos.png). |
+| Administración | [Panel](13-admin-panel.jpeg), [Agenda](14-admin-agenda.jpeg), [Asistencia](15-admin-verificar.jpeg), [Premios](16-admin-premios.jpeg) y [Avisos](17-admin-anuncios.jpeg). Pendientes: edición de retos y perfil de administración con el correo oculto. |
 | Estados | `20-carga.png`, `21-vacio.png`, `22-error.png` |
 
 ## Estados del MVP
