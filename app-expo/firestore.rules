@@ -45,6 +45,30 @@ service cloud.firestore {
     }
 
     match /{coleccion}/{id} {
+      allow read: if coleccion in ['mentores', 'auspiciantes'];
+      allow create, update: if coleccion in ['mentores', 'auspiciantes']
+        && esAdmin()
+        && (
+          (coleccion == 'mentores'
+            && request.resource.data.keys().hasOnly(['id', 'nombre', 'detalle', 'retoId'])
+            && (request.resource.data.get('retoId', null) == null
+              || (request.resource.data.retoId is string
+                && request.resource.data.retoId.matches('[^/]{1,120}')
+                && exists(/databases/$(database)/documents/retos/$(request.resource.data.retoId)))))
+          || (coleccion == 'auspiciantes'
+            && request.resource.data.keys().hasOnly(['id', 'nombre', 'detalle', 'imagen'])
+            && (request.resource.data.get('imagen', null) == null
+              || (request.resource.data.imagen is string
+                && request.resource.data.imagen.size() <= 200000
+                && request.resource.data.imagen.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))))
+        )
+        && request.resource.data.id == id
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 120
+        && request.resource.data.detalle is string
+        && request.resource.data.detalle.size() > 0
+        && request.resource.data.detalle.size() <= 500;
       allow read: if coleccion in ['actividades', 'anuncios', 'premios'];
       allow write: if esAdmin() && coleccion in ['actividades', 'anuncios', 'premios'];
     }

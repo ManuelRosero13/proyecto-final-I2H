@@ -31,6 +31,8 @@ export default function Panel() {
         <FilaEnlace titulo="Premios" detalle={`${premios.length} publicados`} alPresionar={() => router.push('/admin/premios')} />
         <FilaEnlace titulo="Avisos" detalle={`${anuncios.length} publicados`} alPresionar={() => router.push('/admin/anuncios')} />
         <FilaEnlace titulo="Textos de los retos" detalle="Cambia el resumen y la sala de mentoría" alPresionar={() => router.push('/admin/retos')} />
+        <FilaEnlace titulo="Mentores" detalle="Publica y edita fichas de mentores" alPresionar={() => router.push('/admin/mentores')} />
+        <FilaEnlace titulo="Auspiciantes" detalle="Publica y edita fichas de auspiciantes" alPresionar={() => router.push('/admin/auspiciantes')} />
         <FilaEnlace titulo="Confirmar asistencia" detalle="El pase abre mentorías y material de quien pagó" alPresionar={() => router.push('/admin/verificar')} />
       </View>
 

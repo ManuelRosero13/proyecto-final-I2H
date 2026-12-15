@@ -126,7 +126,7 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 | Agenda | `EncabezadoPantalla` · selector de día (chips) · lista de `TarjetaActividad` con la actividad en curso resaltada |
 | Retos | `EncabezadoPantalla` · lista de `TarjetaReto` · detalle con `Boton` primario |
 | Mapa | `EncabezadoPantalla` · mapa interactivo · leyenda con chips |
-| Auspiciantes y Mentores | Pantallas separadas con `EncabezadoPantalla` y un estado vacío con Nooby mientras se preparan las fichas. |
+| Auspiciantes y Mentores | Pantallas separadas con `EncabezadoPantalla`, fichas publicadas y un estado vacío con Nooby cuando todavía no hay fichas. Cada sección tiene su formulario de publicación y edición en el panel. |
 | Anuncios | `EncabezadoPantalla` · lista de `TarjetaAnuncio`, urgentes primero |
 | Perfil | `EncabezadoPantalla` · nombre y datos de la persona · `Boton` enlace "Cerrar sesión" |
 

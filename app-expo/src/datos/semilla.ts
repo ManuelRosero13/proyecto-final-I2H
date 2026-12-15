@@ -1,4 +1,4 @@
-import type { Actividad, Anuncio, Premio, Reto, Usuario } from '@/tipos';
+import type { Actividad, Anuncio, FichaPublica, Premio, Reto, Usuario } from '@/tipos';
 
 export const CLAVE_DATOS = 'i2h-datos-v1';
 
@@ -110,6 +110,8 @@ export function semilla() {
     actividades: actividadesIniciales,
     premios: premiosIniciales,
     anuncios: anunciosIniciales,
+    mentores: [] as FichaPublica[],
+    auspiciantes: [] as FichaPublica[],
     asistencias: [] as { id: string; estudianteId: string; cuando: string }[],
   };
 }

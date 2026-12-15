@@ -27,6 +27,8 @@ Al crear una cuenta nueva se elige un reto. La agenda mezcla lo general (check-i
 
 Publicar y quitar actividades, premios y avisos; editar el texto de cada reto; cambiar el reto de un estudiante; verificar el pase (QR o código) y anotar una tutoría.
 
+Desde **Panel → Mentores**, asigna cada ficha a un reto o elige **General**. Los estudiantes ven los mentores generales y los de su reto. Desde **Panel → Auspiciantes**, elige una imagen de la galería para acompañar la ficha. La app la reduce antes de guardarla en Firestore. Las fichas existentes siguen disponibles aunque no tengan una imagen o un reto asignado.
+
 En modo demostración, los datos viven en el dispositivo. Con Firebase configurado, las cuentas se gestionan en Authentication y los cambios de contenido se sincronizan mediante Firestore.
 
 ## Firebase
@@ -44,3 +46,7 @@ En Expo web, **Continuar con Google** usa el proveedor del proyecto Firebase. Ha
 ## Mapa del campus
 
 La foto del campus incluye pines en el Hall principal, Galileo, Darwin y el Coliseo. Cada pin y cada opción de Espacios actualizan las indicaciones y el botón «Abrir en Google Maps». Los demás destinos se seleccionan desde Espacios.
+
+## APK de Android
+
+La APK de distribución interna se genera desde `app-expo` con `npx eas-cli build --platform android --profile preview`. Para conectarla con Firebase, configura las cuatro variables de `.env.example` en el entorno `preview` de EAS antes de compilar.

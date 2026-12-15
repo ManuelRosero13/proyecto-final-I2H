@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLAVE_DATOS, semilla, type EstadoGuardado } from '@/datos/semilla';
-import type { Actividad, Anuncio, Asistencia, Premio, RegistroNuevo, Reto, Usuario } from '@/tipos';
+import type { Actividad, Anuncio, Asistencia, ColeccionFichas, FichaPublica, Premio, RegistroNuevo, Reto, Usuario } from '@/tipos';
 
 function nuevoId() {
   return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -48,6 +48,9 @@ export type Datos = {
   actividades: Actividad[];
   premios: Premio[];
   anuncios: Anuncio[];
+  mentores: FichaPublica[];
+  auspiciantes: FichaPublica[];
+  guardarFicha: (coleccion: ColeccionFichas, ficha: Omit<FichaPublica, 'id'>, id?: string) => Guardado;
   asistencias: Asistencia[];
   entrar: (correo: string, clave: string) => string | null | Promise<string | null>;
   entrarConGoogle?: () => Promise<string | null>;
@@ -119,6 +122,16 @@ export function DatosProvider({ children }: { children: ReactNode }) {
     actividades: estado?.actividades ?? [],
     premios: estado?.premios ?? [],
     anuncios: estado?.anuncios ?? [],
+    mentores: estado?.mentores ?? [],
+    auspiciantes: estado?.auspiciantes ?? [],
+    guardarFicha(coleccion, ficha, id) {
+      const nueva = { ...ficha, id: id ?? nuevoId() };
+      setEstado((prev) => {
+        if (!prev) return prev;
+        const fichas = prev[coleccion] ?? [];
+        return { ...prev, [coleccion]: id ? fichas.map((item) => item.id === id ? nueva : item) : [...fichas, nueva] };
+      });
+    },
     asistencias: estado?.asistencias ?? [],
     entrar(correo, clave) {
       const actual = estadoRef.current;

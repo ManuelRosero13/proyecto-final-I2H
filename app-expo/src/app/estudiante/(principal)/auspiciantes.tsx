@@ -1,12 +1,7 @@
-import { Encabezado } from '@/components/Encabezado';
-import { EstadoPantalla } from '@/components/EstadoPantalla';
-import { Pantalla } from '@/components/Pantalla';
+import { FichasEvento } from '@/components/FichasEvento';
 
 export default function Auspiciantes() {
   return (
-    <Pantalla>
-      <Encabezado etiqueta="Evento" titulo="Auspiciantes" />
-      <EstadoPantalla tipo="vacio" mensaje="Todavía no hay fichas de auspiciantes. Aquí podrás conocer a las marcas que apoyan el hackatón." />
-    </Pantalla>
+    <FichasEvento coleccion="auspiciantes" titulo="Auspiciantes" mensajeVacio="Todavía no hay fichas de auspiciantes. Aquí podrás conocer a las marcas que apoyan el hackatón." />
   );
 }

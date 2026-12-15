@@ -11,6 +11,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.manuelrosero.interact2hack",
       "adaptiveIcon": {
         "backgroundColor": "#050307",
         "foregroundImage": "./assets/android-icon-foreground.png",

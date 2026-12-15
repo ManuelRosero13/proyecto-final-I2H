@@ -16,6 +16,8 @@ export default function LayoutAdmin() {
       <Stack.Screen name="(principal)" />
       <Stack.Screen name="anuncios" />
       <Stack.Screen name="retos" />
+      <Stack.Screen name="mentores" />
+      <Stack.Screen name="auspiciantes" />
       <Stack.Screen name="perfil" />
     </Stack>
   );

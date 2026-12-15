@@ -5,9 +5,11 @@ import { collection, deleteDoc, doc, getDoc, onSnapshot, runTransaction, setDoc,
 import { Contexto, normalizarCodigo, type Datos } from '@/datos/Almacen';
 import { firebase } from '@/datos/firebase';
 import { actividadesIniciales, anunciosIniciales, premiosIniciales, retosIniciales } from '@/datos/semilla';
-import type { Reto, Usuario } from '@/tipos';
+import type { FichaPublica, Reto, Usuario } from '@/tipos';
 
 const semilla = {
+  mentores: [] as FichaPublica[],
+  auspiciantes: [] as FichaPublica[],
   actividades: actividadesIniciales,
   anuncios: anunciosIniciales,
   premios: premiosIniciales,
@@ -16,7 +18,7 @@ const semilla = {
 
 type Coleccion = keyof typeof semilla;
 const colecciones = Object.keys(semilla) as Coleccion[];
-const datosVacios: typeof semilla = { actividades: [], anuncios: [], premios: [], retos: [] };
+const datosVacios: typeof semilla = { actividades: [], anuncios: [], premios: [], retos: [], mentores: [], auspiciantes: [] };
 type Perfil = Omit<Usuario, 'clave'>;
 type DetalleReto = Pick<Reto, 'queHacer' | 'material'>;
 function separarReto({ material, queHacer, ...publico }: Reto) {
@@ -252,6 +254,9 @@ export function DatosFirebase({ children, conexion }: { children: ReactNode; con
     publicarPremio: (dato) => publicar('premios', dato),
     quitarPremio: (id) => guardar(deleteDoc(doc(db, 'premios', id))),
     publicarAnuncio: (dato) => publicar('anuncios', dato),
+    guardarFicha: (coleccion, ficha, id) => id
+      ? guardar(updateDoc(doc(db, coleccion, id), ficha))
+      : publicar(coleccion, ficha),
     quitarAnuncio: (id) => guardar(deleteDoc(doc(db, 'anuncios', id))),
     guardarReto,
     crearReto: (dato) => guardarReto({

@@ -83,3 +83,12 @@ export type RegistroNuevo = {
   clave: string;
   retoId: string;
 };
+export type ColeccionFichas = 'mentores' | 'auspiciantes';
+
+export type FichaPublica = {
+  id: string;
+  nombre: string;
+  detalle: string;
+  retoId?: string | null;
+  imagen?: string | null;
+};

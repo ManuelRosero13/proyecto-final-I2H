@@ -8,6 +8,9 @@ type Props = {
   error?: string;
   ayuda?: string;
   seguro?: boolean;
+  maximo?: number;
+  multilinea?: boolean;
+  bloqueado?: boolean;
   teclado?: 'default' | 'email-address' | 'phone-pad';
   capitalizacion?: 'none' | 'words' | 'sentences' | 'characters';
 };
@@ -19,6 +22,9 @@ export function CampoTexto({
   error,
   ayuda,
   seguro,
+  maximo,
+  multilinea,
+  bloqueado,
   teclado = 'default',
   capitalizacion = 'sentences',
 }: Props) {
@@ -40,6 +46,9 @@ export function CampoTexto({
         value={valor}
         onChangeText={alCambiar}
         secureTextEntry={seguro}
+        maxLength={maximo}
+        multiline={multilinea}
+        editable={!bloqueado}
         keyboardType={teclado}
         autoCapitalize={capitalizacion}
         autoCorrect={false}
@@ -47,7 +56,7 @@ export function CampoTexto({
         accessibilityLabel={etiqueta}
         style={[
           {
-            minHeight: 48,
+            minHeight: multilinea ? 96 : 48,
             borderWidth: 2,
             borderColor: error ? colores.error : colores.bordeControl,
             backgroundColor: colores.superficie,
